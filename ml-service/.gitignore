@@ -1,0 +1,47 @@
+# ══════════════════════════════════════════════
+# MedConsult v2 — ML Service .gitignore
+# ══════════════════════════════════════════════
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+*.egg
+
+# ── Virtual Environment ──
+venv/
+.venv/
+env/
+
+# ── Environment Variables ──
+.env
+.env.local
+.env.*.local
+
+# ── ML Artifacts ──
+models/checkpoints/*.pt
+models/checkpoints/*.pth
+models/checkpoints/*.onnx
+models/logs/*.log
+data/raw/
+data/processed/
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── Jupyter ──
+.ipynb_checkpoints/
