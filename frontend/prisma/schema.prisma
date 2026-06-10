@@ -1,0 +1,183 @@
+// ══════════════════════════════════════════════
+// MedConsult v2 — Prisma Schema
+// ══════════════════════════════════════════════
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+// ── Enums ──────────────────────────────────────
+
+enum Role {
+  PATIENT
+  DOCTOR
+  ADMIN
+}
+
+enum ProblemType {
+  ACNE
+  HAIR_FALL
+  DARK_CIRCLES
+  DULL_FACE
+  YELLOW_TEETH
+}
+
+enum AssessmentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  APPROVED
+  REJECTED
+  NEEDS_INFO
+  FAILED
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+// ── Users (synced from Clerk) ──────────────────
+
+model User {
+  id        String   @id @default(uuid())
+  clerkId   String   @unique
+  email     String   @unique
+  firstName String?
+  lastName  String?
+  imageUrl  String?
+  role      Role     @default(PATIENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  assessments  Assessment[]
+  appointments Appointment[]
+  auditLogs    AuditLog[]
+
+  @@index([clerkId])
+  @@index([email])
+  @@map("users")
+}
+
+// ── Doctors ────────────────────────────────────
+
+model Doctor {
+  id             String   @id @default(uuid())
+  clerkId        String   @unique
+  email          String   @unique
+  firstName      String
+  lastName       String
+  specialization String
+  qualifications String[]
+  bio            String?
+  imageUrl       String?
+  isAvailable    Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  appointments Appointment[]
+
+  @@map("doctors")
+}
+
+// ── Assessments ────────────────────────────────
+
+model Assessment {
+  id                String           @id @default(uuid())
+  sessionId         String
+  userId            String?
+  problemType       ProblemType
+  status            AssessmentStatus @default(PENDING)
+  imageUrl          String?
+  questionnaireData Json?
+  mlResult          Json?
+  geminiReport      String?
+  severity          String?
+  confidence        Float?
+  reviewedAt        DateTime?
+  reviewedBy        String?
+  doctorNotes       String?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  deletedAt         DateTime?
+
+  user                   User?                   @relation(fields: [userId], references: [id])
+  recommendedProducts    ProductRecommendation[] @relation("AssessmentProducts")
+
+  @@index([sessionId])
+  @@index([userId])
+  @@index([problemType])
+  @@index([status])
+  @@map("assessments")
+}
+
+// ── Product Recommendations ────────────────────
+
+model ProductRecommendation {
+  id          String      @id @default(uuid())
+  problemType ProblemType
+  severity    String
+  name        String
+  description String
+  category    String
+  price       Float       @default(0)
+  imageUrl    String?
+  link        String?
+  priority    Int         @default(0)
+  createdAt   DateTime    @default(now())
+
+  assessments Assessment[] @relation("AssessmentProducts")
+
+  @@index([problemType, severity])
+  @@map("product_recommendations")
+}
+
+// ── Appointments ───────────────────────────────
+
+model Appointment {
+  id            String            @id @default(uuid())
+  userId        String
+  doctorId      String
+  assessmentId  String?
+  scheduledAt   DateTime
+  status        AppointmentStatus @default(REQUESTED)
+  notes         String?
+  meetingLink   String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id])
+  doctor Doctor @relation(fields: [doctorId], references: [id])
+
+  @@index([userId])
+  @@index([doctorId])
+  @@index([scheduledAt])
+  @@map("appointments")
+}
+
+// ── Audit Logs ─────────────────────────────────
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+  @@map("audit_logs")
+}

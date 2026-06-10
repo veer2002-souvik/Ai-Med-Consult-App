@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════
+   MedConsult v2 — Professional Medical Theme
+   ══════════════════════════════════════════════ */
+
+:root {
+  /* ── Brand Colors ── */
+  /* A clean, professional blue/indigo scale */
+  --primary: #2563eb;       /* blue-600 */
+  --primary-hover: #1d4ed8; /* blue-700 */
+  --primary-light: #eff6ff; /* blue-50 */
+  
+  --secondary: #0f766e;     /* teal-700 - clinical/medical secondary */
+  --accent: #0ea5e9;        /* sky-500 */
+
+  /* ── Semantic Colors (Light) ── */
+  --background: #f8fafc;    /* slate-50 - very soft cool gray */
+  --foreground: #0f172a;    /* slate-900 */
+  --muted: #f1f5f9;         /* slate-100 */
+  --muted-foreground: #64748b; /* slate-500 */
+  
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  
+  --border: #e2e8f0;        /* slate-200 */
+  --ring: #2563eb;          /* matches primary */
+  
+  --success: #059669;       /* emerald-600 */
+  --warning: #d97706;       /* amber-600 */
+  --error: #dc2626;         /* red-600 */
+
+  /* ── Typography ── */
+  --font-sans: var(--font-geist-sans), "Inter", system-ui, sans-serif;
+}
+
+/* ── Dark Mode ── */
+.dark {
+  --primary: #3b82f6;       /* blue-500 */
+  --primary-hover: #60a5fa; /* blue-400 */
+  --primary-light: #1e3a8a; /* blue-900 */
+  
+  --secondary: #14b8a6;     /* teal-500 */
+  --accent: #38bdf8;        /* sky-400 */
+
+  /* ── Semantic Colors (Dark) ── */
+  --background: #09090b;    /* zinc-950 - deeper, sleeker dark */
+  --foreground: #f8fafc;    /* slate-50 */
+  --muted: #1e293b;         /* slate-800 */
+  --muted-foreground: #94a3b8; /* slate-400 */
+  
+  --card: #0f172a;          /* slate-900 - elevated from background */
+  --card-foreground: #f8fafc;
+  
+  --border: #1e293b;        /* slate-800 */
+  --ring: #3b82f6;
+  
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+/* ── Tailwind v4 Theme Binding ── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-sans);
+}
+
+/* ── Base Styles ── */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
+}

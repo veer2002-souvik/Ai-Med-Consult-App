@@ -1,0 +1,42 @@
+export const PROBLEMS = [
+  {
+    id: "acne",
+    name: "Acne Treatment Plan",
+    description: "AI-powered acne severity classification and treatment planning",
+    icon: "/problem-icons/acne.svg",
+    color: "from-red-500/10 to-red-600/5",
+    borderColor: "border-red-200 dark:border-red-900",
+  },
+  {
+    id: "hair-fall",
+    name: "Hair Loss Analysis",
+    description: "5-stage hair loss detection, analysis & recovery plan",
+    icon: "/problem-icons/hair-fall.svg",
+    color: "from-violet-500/10 to-violet-600/5",
+    borderColor: "border-violet-200 dark:border-violet-900",
+  },
+  {
+    id: "dark-circles",
+    name: "Eye Area Rejuvenation",
+    description: "Under-eye dark circle assessment & targeted treatment",
+    icon: "/problem-icons/dark-circles.svg",
+    color: "from-blue-500/10 to-blue-600/5",
+    borderColor: "border-blue-200 dark:border-blue-900",
+  },
+  {
+    id: "dull-face",
+    name: "Skin Brightening",
+    description: "Skin radiance analysis & personalised brightening plan",
+    icon: "/problem-icons/dull-face.svg",
+    color: "from-orange-500/10 to-orange-600/5",
+    borderColor: "border-orange-200 dark:border-orange-900",
+  },
+  {
+    id: "yellow-teeth",
+    name: "Teeth Whitening Assessment",
+    description: "Teeth discoloration detection & whitening recommendations",
+    icon: "/problem-icons/yellow-teeth.svg",
+    color: "from-yellow-500/10 to-yellow-600/5",
+    borderColor: "border-yellow-200 dark:border-yellow-900",
+  },
+];
