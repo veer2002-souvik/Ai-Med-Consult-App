@@ -1,0 +1,61 @@
+# ══════════════════════════════════════════════
+# SATTVA DENTALS — Root .gitignore
+# ══════════════════════════════════════════════
+
+# ── Environment Variables ──
+.env
+.env.local
+.env.*.local
+
+# ── Node / Frontend ──
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# ── Python / ML Service ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+.eggs/
+*.egg-info/
+dist/
+*.egg
+
+# ── ML Models & Data ──
+ml-service/models/checkpoints/*.pt
+ml-service/models/checkpoints/*.pth
+ml-service/models/checkpoints/*.onnx
+ml-service/data/raw/
+ml-service/data/processed/
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Logs ──
+*.log
+logs/
+
+# ── Coverage ──
+coverage/
+.nyc_output/
+htmlcov/
+
+# ── Misc ──
+*.bak
+*.tmp
